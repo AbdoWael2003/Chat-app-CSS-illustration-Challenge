@@ -1,0 +1,406 @@
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #FAFAFA;
+
+    font-family: "Rubik", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+
+}
+
+* {
+    overflow: hidden;
+}
+
+button {
+    all: unset;
+}
+
+.purple-card, .pink-card {
+    z-index: -1;
+    position: fixed;
+    height: 85vh;
+    width: 33%;
+    overflow: visible;
+}
+
+.purple-card {
+    background-image: linear-gradient(220deg ,hsl(293, 100%, 63%) ,hsl(264, 100%, 61%) );
+    top: 0px;
+    left: 0px;
+    border-bottom-left-radius: 50% 180px;
+    border-bottom-right-radius: 50% 180px;
+    transform: translateX(-15%);
+}
+.pink-card {
+    right: 0px;
+    bottom: 0px;
+    border-top-left-radius: 50% 180px;
+    border-top-right-radius: 50% 180px;
+
+    transform: translateX(30%);
+    background-color: #F9F4FA;
+}
+
+
+.container {
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.phone {
+    transform: translateX(-50%);
+    position: relative;
+    width: 250px;
+    height: 500px;
+    background-color: #F5F3F8;
+    border: solid white 10px;
+    border-radius: 30px;
+    box-shadow: 4px 0 20px 0px black;
+    font-size: 0.6em;
+
+    > div.typing-area {
+        position: absolute;
+        bottom: 10px;
+        left: 0px;
+        margin-left: 10px;
+        margin-left: 10px;
+        background-color: white;
+        border-radius: 30px;
+        width: calc(100% - 20px);
+        height: 30px;
+        
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        > textarea {
+            all: unset;
+            font-size: smaller;
+            height: fit-content;
+            min-height: 65%;
+            margin-left: 10px;
+            align-self: flex-end;
+            width: 80%;
+            scrollbar-width: none;
+
+            
+        }
+        > textarea::placeholder {
+            color: hsl(206, 6%, 79%);
+        }
+        > button {
+            width: 20px;
+            height: 20px;
+            background-color: hsl(271, 36%, 24%);
+            border-radius: 50%;
+            margin-right: 10px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            > .back {
+                width: 65%;
+                height: 100%;
+                rotate: 180deg;
+            }
+        }
+    }
+}
+.phone::after {
+    display: flex;
+    flex-direction: column;
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: calc((250px - 120px - 5% - 5px)/ 2);
+    width: 120px;
+    height: 20px;
+    background-color: white;
+    
+    border-radius: 0px 0px 15px 15px;
+}
+
+.back {
+    width: 15px;
+    height: 35%;
+    clip-path: polygon(
+        50% 0%,
+        100% 0%,
+        50% 50%,
+        100% 100%,
+        50% 100%,
+        0% 50%
+    );
+    background-color: white;
+    scale: 0.5;
+}
+.phone > .app-header {
+    background-image: linear-gradient(to left ,hsl(293, 100%, 63%) ,hsl(264, 100%, 61%) );
+    width: 100%;
+    height: 15%;
+    border-radius: 20px 20px 5px 5px;
+
+    padding-top: 5px;
+    padding-right: 15px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    > section.left-side {
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+        height: 100%;
+        width: 70%;
+        
+        > .profile {
+    
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border-radius: 50%;
+            padding: 0px;
+            margin: 0px;
+            display: flex;
+            flex-direction: column;
+    
+            justify-content: center;
+            align-items: center;
+    
+            > img {
+                width: 92%;
+                height: 92%;
+                border-radius: 50%;
+                object-fit: contain;
+                /* transform: translate(-0.5px,0.5px); */
+            }
+    
+        }
+        > .info {
+            display: flex;
+            flex-direction: column;
+            > .name {
+                color: hsl(0, 100%, 100%);
+                font-weight: 500;
+                font-size: larger;
+            }
+            > .status {
+                color:  hsl(276, 100%, 81%);
+            }
+        }
+    }
+    > .options {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        > div {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: white;
+        }
+    }
+
+}
+.phone > .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    > * {
+        border-radius: 7px;
+    }
+    > :first-child {
+        margin-top: 10px;
+    }
+    > .left, .right {
+        font-size: smaller;
+        padding: 3%;
+        width: 60%;
+        height: fit-content;
+        width: fit-content;
+        max-width: 60%;
+
+    }
+    > .left {
+        color: hsl(276, 55%, 52%);
+        background-color: #EDE5F2;
+        margin-left: 10px;
+    }
+    > .right {
+        color: hsl(270, 7%, 64%);
+        background-color: white;
+        align-self: flex-end;
+        margin-right: 10px;
+    }
+    > .right.images {
+        background-color: initial;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        gap: 7px;
+        > img {
+            
+            width: 40px;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+    }
+    > .vote {
+        color: white;
+
+        margin-left: 10px;
+        width: 70%;
+        height: 30px;
+        background-image: linear-gradient(to left ,hsl(293, 100%, 63%) ,hsl(264, 100%, 61%) );
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+        gap: 20px;
+        > .left-side {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+            width: 55%;
+            > input[type=radio] {
+                all: unset;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background-color: hsl(264, 100%, 61%);
+                outline: 1px hsl(289, 100%, 72%) solid;
+
+            }
+            > input[type=radio]:checked {
+                background-color: white;
+            }
+            >input[type=radio]:hover {
+                cursor: pointer;
+            }
+            > label {
+                font-size: smaller;
+            }
+        }
+        > span {
+            font-weight: 700;
+            font-size: larger;
+        }
+    }
+}
+.container > .describtion {
+    /* position: fixed;
+    left: 45vw; */
+  
+    overflow: visible;
+
+    flex-shrink: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* width: 55%;
+    height: 100%; */
+    width: fit-content;
+    max-width: 25%;
+    height: fit-content;
+
+    > h1 {
+        font-size: clamp(0.5rem, 4vmin, 5rem);
+        text-wrap: nowrap;
+        color: hsl(271, 36%, 24%);
+        font-weight: 500;
+        overflow: visible;
+    }
+    > p {
+        font-size: clamp(0.1rem, 1.6vmin, 1rem);
+        /* widt: 450px; */
+        color: hsl(270, 7%, 64%);
+        line-height: 2;
+        text-align: start;
+    }
+}
+
+
+@media (max-width: 1024px) {
+    * {
+        scrollbar-width: none;
+        overflow: scroll;
+    }
+    body {
+        height: initial;
+    }
+    .container > .describtion {
+        /* padding: 10%; */
+        max-width: 90%;
+        text-align: center;
+        overflow: visible;
+
+        > h1 {
+            overflow: visible;
+            font-size: clamp(2rem, 5vw, 2.4rem);
+
+        }
+         > p {
+            overflow: visible;
+            font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+            text-align: center;
+        }
+    }
+    .container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        overflow-y: scroll;
+        height: 100svh;
+    }
+    .phone {
+        scale: 0.85;
+        min-height: 500px;
+        transform: translateX(0%);
+    }
+    .pink-card, .purple-card {
+        width: 100vw;
+        height: 45vh;
+    }
+    .pink-card{
+        transform: translateX(50%);
+
+    }
+    .purple-card {
+        transform: translateX(-50%);
+    }
+}
+/* 
+@media (max-height: 750px) {
+    .phone {
+        scale: 0.7;
+    }  
+}
+
+@media (max-height: 600px) {
+    .phone {
+        scale: 0.6;
+    }  
+} */
